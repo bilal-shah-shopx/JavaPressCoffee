@@ -1,0 +1,200 @@
+{% stylesheet %}
+  .best-seller-main-recommended {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    margin-top: 0;
+    padding-top: 5rem;
+    color: #424242;
+  }
+  .products-grid-recommended {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    padding-bottom: 5rem;
+  }
+  .product-card-recommended {
+    display: flex;
+    flex-direction: column;
+    max-width: 260px;
+  }
+  .product-card-recommended img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+  .product-title-recommended {
+    font-weight: 700;
+    margin: 0.5rem 0 0;
+    font-size: 20px;
+    color: #424242;
+    text-decoration: none;
+    letter-spacing: 0;
+    line-height: 1;
+  }
+  .product-rating-recommended {
+    font-size: 14px;
+    margin: 0.25rem 0;
+    display: flex;
+    align-items: center;
+  }
+  .product-prices-recommended {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+  .product-reviews-count-recommended {
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: underline;
+    margin-left: 7px;
+  }
+  .product-price-new-recommended {
+    font-size: 20px;
+    font-weight: bold;
+    color: #424242;
+  }
+  .product-price-was-recommended {
+    font-size: 14px;
+    color: #929292;
+    font-weight: 500;
+  }
+  @media (max-width: 767px) {
+    .products-grid-recommended {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      justify-items: center;
+    }
+    .product-card-recommended {
+      max-width: 100%;
+      width: 100%;
+    }
+    .best-seller-main-recommended {
+      font-size: 24px;
+    }
+    .product-title-recommended {
+      font-size: 16px;
+    }
+    .product-card-recommended {
+      padding: 0.35rem;
+    }
+    .product-price-new-recommended {
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 375px) {
+    .product-rating-recommended {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .product-reviews-count-recommended {
+      margin-left: 0;
+    }
+  }
+{% endstylesheet %}
+
+<div class="main-container-recommended" style="background-color: {{ section.settings.bg_color }}">
+  <div class="page-width">
+    <h2 class="best-seller-main-recommended">{{ section.settings.main_heading }}</h2>
+    <div id="product-recommendations-wrapper" data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}">
+      {% if recommendations.performed and recommendations.products_count > 0 %}
+        <div id="product-recommendations" class="products-grid-recommended">
+          {% for product in recommendations.products limit: 4 %}
+            <div class="product-card-recommended">
+              <img
+                src="{{ product.featured_image | image_url: width: 400 }}"
+                alt="{{ product.title }}"
+                loading="lazy">
+              <a href="{{ product.url }}" class="product-title-recommended">{{ product.title }}</a>
+              <div class="product-rating-recommended">
+                <div style="display: flex;">
+                  {% for i in (1..5) %}
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="12"
+                      height="12"
+                      fill="{{ section.settings.star_color }}"
+                      viewBox="0 0 24 24">
+                      <path d="M12 17.27L18.18 21 16.54 13.97 22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  {% endfor %}
+                </div>
+                <span class="product-reviews-count-recommended">(1171 Reviews)</span>
+              </div>
+              <div class="product-prices-recommended">
+                <span class="product-price-new-recommended">{{ product.price | money }}</span>
+                {% if product.compare_at_price > product.price %}
+                  <s class="product-price-was-recommended">{{ product.compare_at_price | money }}</s>
+                {% endif %}
+              </div>
+              <div style="margin-top: auto;">
+                <product-form>
+                  {% render 'buy-buttons-custom'
+                    , product: product
+                    , hide_trust_icons: true %}
+                </product-form>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p>No product recommendations available.</p>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const wrapper = document.getElementById('product-recommendations-wrapper');
+    const url = wrapper?.dataset.url;
+
+    if (!document.getElementById('product-recommendations') && url) {
+      fetch(url)
+        .then(response => response.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(html, 'text/html');
+          const section = doc.querySelector('#product-recommendations');
+
+          if (section && section.innerHTML.trim().length > 0) {
+            wrapper.innerHTML = section.outerHTML;
+          } else {
+            wrapper.innerHTML = '<p>No product recommendations available.</p>';
+          }
+        });
+    }
+  });
+</script>
+
+{% schema %}
+  {
+    "name": "Recommended Product Grid",
+    "settings": [
+      {
+        "type": "text",
+        "id": "main_heading",
+        "label": "Main Heading",
+        "default": "Recommended For You"
+      }, {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background Color",
+        "default": "#E3E3E3"
+      }, {
+        "type": "color",
+        "id": "star_color",
+        "label": "Star Color",
+        "default": "#FFD700"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Recommended Products"
+      }
+    ]
+  }
+{% endschema %}

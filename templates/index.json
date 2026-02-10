@@ -9,13 +9,209 @@
  */
 {
   "sections": {
+    "image_with_text_yF6Axq": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_LynXFm": {
+          "type": "heading",
+          "settings": {
+            "heading": "Your <strong>Perfect</strong> Coffee Routine!",
+            "heading_size": "h1"
+          }
+        },
+        "text_etghUc": {
+          "type": "text",
+          "settings": {
+            "text": "Discover your tailored at home coffee products & routine as we are your <strong>100% FREE Coffee Concierge!</strong>",
+            "text_style": "body"
+          }
+        },
+        "button_d3QQcr": {
+          "type": "button",
+          "settings": {
+            "button_label": "Browse All Products  →",
+            "button_link": "shopify://collections/coffees",
+            "button_style_secondary": false
+          }
+        },
+        "button2_9yiQgN": {
+          "type": "button2",
+          "settings": {
+            "button_label": "TAKE YOUR FREE SURVEY NOW →",
+            "button_link": "/"
+          }
+        }
+      },
+      "block_order": [
+        "heading_LynXFm",
+        "text_etghUc",
+        "button_d3QQcr",
+        "button2_9yiQgN"
+      ],
+      "name": "t:sections.image-with-text.presets.name",
+      "settings": {
+        "background_image": "shopify://shop_images/home-banner-back.png",
+        "background_image_mobile": "shopify://shop_images/home-banner-back-mobile.png",
+        "foreground_image": "shopify://shop_images/home-banner-front.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "text_first",
+        "image_behavior": "none",
+        "content_layout": "no-overlap",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "mobile_content_alignment": "left",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "custom_hero_section_bg": "#075d57",
+        "enable_custom_hero": true,
+        "button1_bg": "#ef4444",
+        "button1_color": "#ffffff",
+        "button2_bg": "#064a46",
+        "button2_color": "#ffffff",
+        "stars_count": 5,
+        "custom_rating_text": "4.9/5.00 (Serviced 6,000,000+ Coffee Lovers)",
+        "heading_font_size": 64,
+        "heading_color": "#ffffff",
+        "perfect_font_size": 96,
+        "perfect_color": "#deb126",
+        "subtext_font_size": 20,
+        "subtext_color": "#ffffff",
+        "rating_text_font_size": 12,
+        "rating_text_color": "#ffffff",
+        "heading_font_weight": 700,
+        "perfect_font_weight": 400,
+        "subtext_font_weight": 400,
+        "rating_text_font_weight": 700,
+        "button_font_weight": 800
+      }
+    },
+    "custom_liquid_h4kdQ8": {
+      "type": "custom-liquid",
+      "blocks": {
+        "tab_F3H9MF": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Best Sellers",
+            "collection": "coffees"
+          }
+        },
+        "tab_qtzcHE": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Daily Essentials",
+            "collection": "coffees"
+          }
+        },
+        "tab_jxwPkr": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Black",
+            "collection": "coffees"
+          }
+        },
+        "tab_9rxpM9": {
+          "type": "tab",
+          "settings": {
+            "tab_label": "Hard",
+            "collection": "coffees"
+          }
+        },
+      },
+      "block_order": [
+        "tab_F3H9MF",
+        "tab_qtzcHE",
+        "tab_jxwPkr",
+        "tab_9rxpM9",
+      ],
+      "name": "Best Sellers Slider",
+      "settings": {}
+    },
+    "featured_product_T6J7Hc": {
+      "type": "featured-product",
+      "blocks": {
+        "title_b7pCyw": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "custom_liquid_Qfh8zM": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": ""
+          }
+        },
+        "price_znqryD": {
+          "type": "price",
+          "settings": {}
+        },
+        "description_RCJUKL": {
+          "type": "description",
+          "settings": {}
+        },
+        "text_daz7iB": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "Pure Vitamin C easily dissolvable in liquids for gentle ingestion and improved absorption. Rigorously tested to ensure freedom from GMOs, corn, and other impurities.",
+            "text_style": "body"
+          }
+        },
+        "variant_picker_hgkJtA": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "dropdown",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector_NWNXqr": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons_3bKXyE": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": true
+          }
+        }
+      },
+      "block_order": [
+        "title_b7pCyw",
+        "custom_liquid_Qfh8zM",
+        "price_znqryD",
+        "description_RCJUKL",
+        "text_daz7iB",
+        "variant_picker_hgkJtA",
+        "quantity_selector_NWNXqr",
+        "buy_buttons_3bKXyE"
+      ],
+      "name": "t:sections.featured-product.presets.name",
+      "settings": {
+        "product": "roasted-coffee-grinder-chocolate-flavour",
+        "color_scheme": "",
+        "secondary_background": false,
+        "media_size": "medium",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "image_banner": {
       "type": "image-banner",
       "blocks": {
         "heading": {
           "type": "heading",
           "settings": {
-            "heading": "Browse our latest products",
+            "heading": "new",
             "heading_size": "h0"
           }
         },
@@ -35,36 +231,37 @@
         "heading",
         "button"
       ],
+      "disabled": true,
       "settings": {
         "image_overlay_opacity": 40,
         "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
         "image_behavior": "none",
+        "desktop_content_position": "bottom-center",
         "desktop_content_alignment": "center",
+        "show_text_box": false,
         "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
         "stack_images_on_mobile": false,
+        "mobile_content_alignment": "center",
         "show_text_below": false
       }
     },
     "featured_collection": {
       "type": "featured-collection",
+      "disabled": true,
       "settings": {
+        "collection": "all",
+        "products_to_show": 8,
         "title": "Featured products",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
+        "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
         "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
+        "color_scheme": "scheme-1",
         "image_ratio": "adapt",
         "image_shape": "default",
         "show_secondary_image": true,
@@ -72,12 +269,16 @@
         "show_rating": false,
         "quick_add": "none",
         "columns_mobile": "2",
+        "swipe_on_mobile": false,
         "padding_top": 44,
         "padding_bottom": 36
       }
     }
   },
   "order": [
+    "image_with_text_yF6Axq",
+    "custom_liquid_h4kdQ8",
+    "featured_product_T6J7Hc",
     "image_banner",
     "featured_collection"
   ]

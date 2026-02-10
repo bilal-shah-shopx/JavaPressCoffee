@@ -10,6 +10,47 @@
   Usage:
   {% render 'buy-buttons', block: block, product: product, product_form_id: product_form_id, section_id: section.id, show_pickup_availability: true %}
 {% endcomment %}
+
+{%- style -%}
+  .add-to-cart-cta {
+    background-color: #ef4444;
+    color: #fff;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 1rem;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    cursor: pointer;
+    margin-bottom: 1rem;
+  }
+
+  .trust-icons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 10px;
+    font-weight: 600;
+    color: #075D57;
+    gap: 1.1rem;
+    letter-spacing: 0;
+  }
+
+  .trust-item {
+    display: flex;
+    align-items: center;
+  }
+
+  .icon-circle {
+    width: 15px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+{%- endstyle -%}
+
 <div {{ block.shopify_attributes }}>
   {%- if product != blank -%}
     {%- liquid
@@ -27,37 +68,38 @@
     <product-form
       class="product-form"
       data-hide-errors="{{ gift_card_recipient_feature_active }}"
-      data-section-id="{{ section.id }}"
-    >
-      <div class="product-form__error-message-wrapper" role="alert" hidden>
+      data-section-id="{{ section.id }}">
+      <div
+        class="product-form__error-message-wrapper"
+        role="alert"
+        hidden>
         <span class="svg-wrapper">
           {{- 'icon-error.svg' | inline_asset_content -}}
         </span>
         <span class="product-form__error-message"></span>
       </div>
 
-      {%- form 'product',
-        product,
-        id: product_form_id,
-        class: 'form',
-        novalidate: 'novalidate',
-        data-type: 'add-to-cart-form'
+      {%- form 'product'
+        , product
+        , id: product_form_id
+        , class: 'form'
+        , novalidate: 'novalidate'
+        , data-type: 'add-to-cart-form'
       -%}
         <input
           type="hidden"
           name="id"
           value="{{ product.selected_or_first_available_variant.id }}"
-          {% if product.selected_or_first_available_variant.available == false
-            or quantity_rule_soldout
-            or product.selected_or_first_available_variant == null
-          %}
-            disabled
+          {% if product.selected_or_first_available_variant.available == false or quantity_rule_soldout or product.selected_or_first_available_variant == null %}
+          disabled
           {% endif %}
-          class="product-variant-id"
-        >
+          class="product-variant-id">
 
         {%- if gift_card_recipient_feature_active -%}
-          {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+          {%- render 'gift-card-recipient-form'
+            , product: product
+            , form: form
+            , section: section -%}
         {%- endif -%}
 
         <div class="product-form__buttons">
@@ -74,14 +116,10 @@
             id="ProductSubmitButton-{{ section_id }}"
             type="submit"
             name="add"
-            class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
-            {% if product.selected_or_first_available_variant.available == false
-              or quantity_rule_soldout
-              or product.selected_or_first_available_variant == null
-            %}
-              disabled
-            {% endif %}
-          >
+            class="product-form__submit add-to-cart-cta button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+            {% if product.selected_or_first_available_variant.available == false or quantity_rule_soldout or product.selected_or_first_available_variant == null %}
+            disabled
+            {% endif %}>
             <span>
               {%- if product.selected_or_first_available_variant == null -%}
                 {{ 'products.product.unavailable' | t }}
@@ -96,6 +134,76 @@
           {%- if show_dynamic_checkout -%}
             {{ form | payment_button }}
           {%- endif -%}
+          {%- unless hide_trust_icons == true or hide_trust_icons == 'true' -%}
+            <div class="trust-icons">
+              <div class="trust-item">
+                <span class="icon-circle">
+                  <svg
+                    width="10"
+                    height="10"
+                    viewBox="0 0 24 24"
+                    fill="none">
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="12"
+                      fill="#0f766e" />
+                    <path
+                      d="M6 12.5L10 16.5L18 8.5"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                Secure Checkout
+              </div>
+              <div class="trust-item">
+                <span class="icon-circle">
+                  <svg
+                    width="10"
+                    height="10"
+                    viewBox="0 0 24 24"
+                    fill="none">
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="12"
+                      fill="#0f766e" />
+                    <path
+                      d="M6 12.5L10 16.5L18 8.5"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                Secure Shipping
+              </div>
+              <div class="trust-item">
+                <span class="icon-circle">
+                  <svg
+                    width="10"
+                    height="10"
+                    viewBox="0 0 24 24"
+                    fill="none">
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="12"
+                      fill="#0f766e" />
+                    <path
+                      d="M6 12.5L10 16.5L18 8.5"
+                      stroke="white"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round" />
+                  </svg>
+                </span>
+                Satisfaction Guarantee
+              </div>
+            </div>
+          {%- endunless -%}
         </div>
       {%- endform -%}
     </product-form>
@@ -106,8 +214,7 @@
           type="submit"
           name="add"
           class="product-form__submit button button--full-width button--primary"
-          disabled
-        >
+          disabled>
           {{ 'products.product.sold_out' | t }}
         </button>
       </div>
@@ -117,20 +224,18 @@
   {%- if show_pickup_availability -%}
     {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
 
-    {%- assign pick_up_availabilities = product.selected_or_first_available_variant.store_availabilities
-      | where: 'pick_up_enabled', true
+    {%- assign pick_up_availabilities = product.selected_or_first_available_variant.store_availabilities | where: 'pick_up_enabled', true
     -%}
 
     <pickup-availability
       class="product__pickup-availabilities quick-add-hidden"
       {% if product.selected_or_first_available_variant.available and pick_up_availabilities.size > 0 %}
-        available
+      available
       {% endif %}
       data-root-url="{{ routes.root_url }}"
       data-variant-id="{{ product.selected_or_first_available_variant.id }}"
       data-has-only-default-variant="{{ product.has_only_default_variant }}"
-      data-product-page-color-scheme="gradient color-{{ section.settings.color_scheme }}"
-    >
+      data-product-page-color-scheme="gradient color-{{ section.settings.color_scheme }}">
       <template>
         <pickup-availability-preview class="pickup-availability-preview">
           <span class="svg-wrapper">

@@ -14,6 +14,7 @@
       "blocks": {
         "vendor": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "text": "{{ product.vendor }}",
             "text_style": "uppercase"
@@ -30,8 +31,8 @@
         "variant_picker": {
           "type": "variant_picker",
           "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
+            "picker_type": "dropdown",
+            "swatch_shape": "square"
           }
         },
         "quantity_selector": {
@@ -41,19 +42,38 @@
         "buy_buttons": {
           "type": "buy_buttons",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
           }
-        },
-        "description": {
-          "type": "description",
-          "settings": {}
         },
         "share": {
           "type": "share",
+          "disabled": true,
           "settings": {
             "share_label": "Share"
           }
+        },
+        "collapsible_tab_gQH3zH": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "About Product:",
+            "icon": "none",
+            "content": "<p>The Manual Coffee Grinder by JavaPresse Coffee Company was built with a professional grade ceramic conical burr to heighten flavors of the most exquisite coffees in the world. It was born out of pure necessity, to provide an incredibly consistent grind for a variety of brews while making as little noise as possible. Combined with an impeccable stainless steel frame and convenient size, this grinder is at the pinnacle of travel gadgets. Who said you can’t have it all?</p>",
+            "page": ""
+          }
+        },
+        "collapsible_tab_KQgJi3": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Ingredients:",
+            "icon": "none",
+            "content": "<p>The Manual Coffee Grinder by JavaPresse Coffee Company was built with a professional grade ceramic conical burr to heighten flavors of the most exquisite coffees in the world. It was born out of pure necessity, to provide an incredibly consistent grind for a variety of brews while making as little noise as possible. Combined with an impeccable stainless steel frame and convenient size, this grinder is at the pinnacle of travel gadgets. Who said you can’t have it all?</p>",
+            "page": ""
+          }
+        },
+        "judge_me_reviews_preview_badge_QqrdL6": {
+          "type": "shopify://apps/judge-me-reviews/blocks/preview_badge/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {}
         }
       },
       "block_order": [
@@ -63,27 +83,152 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
-        "description",
-        "share"
+        "share",
+        "collapsible_tab_gQH3zH",
+        "collapsible_tab_KQgJi3",
+        "judge_me_reviews_preview_badge_QqrdL6"
       ],
       "settings": {
         "enable_sticky_info": true,
         "color_scheme": "scheme-1",
-        "media_size": "large",
+        "media_size": "medium",
         "constrain_to_viewport": true,
         "media_fit": "contain",
-        "gallery_layout": "stacked",
-        "mobile_thumbnails": "hide",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
         "media_position": "left",
-        "image_zoom": "lightbox",
+        "image_zoom": "hover",
         "hide_variants": true,
         "enable_video_looping": false,
         "padding_top": 36,
         "padding_bottom": 12
       }
     },
+    "coffee_drinkers_section_qzP6WX": {
+      "type": "coffee-drinkers-section",
+      "blocks": {
+        "benefit_RDbT7b": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Mask_group.png",
+            "title": "Top 1% of the world’s coffee",
+            "text": "Specialty grade, single origin, and hand-picked at peak ripeness for the highest quality."
+          }
+        },
+        "benefit_9fNPqY": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Mask_group_1.png",
+            "title": "A new coffee each month",
+            "text": "These coffees aren’t on the shelves, from Malawi to Myanmar, India to Ecuador, and more."
+          }
+        },
+        "benefit_nWdrgy": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Mask_group_2.png",
+            "title": "Roasted fresh to order",
+            "text": "And always roasted to your preference. Maximum freshness, maximum flavor."
+          }
+        },
+        "benefit_mGxkYH": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/Mask_group_3.png",
+            "title": "Delivered on your schedule",
+            "text": "Skip or change your delivery date at any time, and set a schedule that works for you."
+          }
+        }
+      },
+      "block_order": [
+        "benefit_RDbT7b",
+        "benefit_9fNPqY",
+        "benefit_nWdrgy",
+        "benefit_mGxkYH"
+      ],
+      "disabled": true,
+      "name": "Coffee Benefits",
+      "settings": {
+        "main_heading": "Why 100,000 Coffee Drinkers Have Switched To OrganicCoffee",
+        "bg_color": "#075d57",
+        "heading_color": "#ffffff",
+        "text_color": "#eaeaea"
+      }
+    },
+    "multicolumn_xXpNDx": {
+      "type": "multicolumn",
+      "blocks": {
+        "column_YJTJ4g": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group.png",
+            "title": "Top 1% of the world’s coffee",
+            "text": "<p>Specialty grade, single origin, and hand-picked at peak ripeness for the highest quality.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_eEMaRL": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_1.png",
+            "title": "A new coffee each month",
+            "text": "<p>These coffees aren’t on the shelves, from Malawi to Myanmar, India to Ecuador, and more.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_FrRjhb": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_2.png",
+            "title": "Roasted fresh to order",
+            "text": "<p>And always roasted to your preference. Maximum freshness, maximum flavor.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "column_qQLbez": {
+          "type": "column",
+          "settings": {
+            "image": "shopify://shop_images/Mask_group_3.png",
+            "title": "Delivered on your schedule",
+            "text": "<p>Skip or change your delivery date at any time, and set a schedule that works for you.</p>",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "column_YJTJ4g",
+        "column_eEMaRL",
+        "column_FrRjhb",
+        "column_qQLbez"
+      ],
+      "name": "t:sections.multicolumn.presets.name",
+      "settings": {
+        "title": "<strong>Why 100,000 Coffee drinkers have switched to organicCoffee</strong>",
+        "heading_size": "h2",
+        "image_width": "third",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 4,
+        "column_alignment": "center",
+        "background_style": "none",
+        "color_scheme": "",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "background_color": "#075d57",
+        "title_color": "#ffffff",
+        "card_text_color": "#ffffff"
+      }
+    },
     "related-products": {
       "type": "related-products",
+      "disabled": true,
       "settings": {
         "heading": "You may also like",
         "heading_size": "h2",
@@ -99,10 +244,43 @@
         "padding_top": 36,
         "padding_bottom": 28
       }
+    },
+    "17701844994f456de5": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_6PpnFk": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_6PpnFk"
+      ],
+      "settings": {
+        "include_margins": true
+      }
+    },
+    "recommended_product_card_8mfDQc": {
+      "type": "recommended-product-card",
+      "name": "Recommended Product Card",
+      "settings": {
+        "main_heading": "Recommended For You",
+        "bg_color": "#e3e3e3",
+        "star_color": "#ef4444"
+      }
     }
   },
   "order": [
     "main",
-    "related-products"
+    "coffee_drinkers_section_qzP6WX",
+    "multicolumn_xXpNDx",
+    "related-products",
+    "17701844994f456de5",
+    "recommended_product_card_8mfDQc"
   ]
 }

@@ -1,0 +1,33 @@
+{% assign filled_stars = rating | ceil %}
+
+<div class="custom-rating" style="display: flex; align-items: center; gap: 0.5rem;">
+  <div class="stars" style="display: flex; gap: 0px;">
+    {% for i in (1..5) %}
+      {% if i <= filled_stars %}
+        <svg
+          width="11"
+          height="11"
+          viewBox="0 0 24 24"
+          fill="#DEB126"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" />
+        </svg>
+      {% else %}
+        <svg
+          width="11"
+          height="11"
+          viewBox="0 0 24 24"
+          fill="#e5e7eb"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" />
+        </svg>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% if serviced %}
+    <span style="font-weight: bold; font-size: 11px; color: #FFFFFF; letter-spacing: 0">
+      {{ rating }}/5.00 {{ serviced }}
+    </span>
+  {% endif %}
+</div>

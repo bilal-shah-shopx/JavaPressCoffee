@@ -7,6 +7,48 @@
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
 
+  .multicolumn {
+    background-color: {{ section.settings.background_color }};
+  }
+
+  .multicolumn .title {
+    color: {{ section.settings.title_color }};
+  }
+
+  .multicolumn-card__info {
+    color: {{ section.settings.card_text_color }};
+    letter-spacing: 0;
+    text-transform: capitalize;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .multicolumn-card__info h3 {
+    color: {{ section.settings.card_text_color }};
+    letter-spacing: 0;
+    text-transform: capitalize;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  @media screen and (max-width: 576px){
+    .multicolumn-list{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+  }
+  .multicolumn-card{
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+    
+  }
+
   @media screen and (min-width: 750px) {
     .section-{{ section.id }}-padding {
       padding-top: {{ section.settings.padding_top }}px;
@@ -120,7 +162,7 @@
               {%- endif -%}
               <div class="multicolumn-card__info">
                 {%- if block.settings.title != blank -%}
-                  <h3 class="inline-richtext">{{ block.settings.title }}</h3>
+                  <h3>{{ block.settings.title }}</h3>
                 {%- endif -%}
                 {%- if block.settings.text != blank -%}
                   <div class="rte">{{ block.settings.text }}</div>
@@ -397,6 +439,24 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Main title color",
+      "default": "#000000"
+    },
+    {
+      "type": "color",
+      "id": "card_text_color",
+      "label": "Card text color",
+      "default": "#000000"
     }
   ],
   "blocks": [

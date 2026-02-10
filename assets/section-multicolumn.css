@@ -1,5 +1,10 @@
 .multicolumn .title {
   margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  text-align: center;
 }
 
 .multicolumn.no-heading .title {
@@ -8,6 +13,15 @@
 
 .multicolumn .title-wrapper-with-link {
   margin-top: 0;
+  justify-content: center;
+}
+
+@media screen and (max-width: 576px) {
+  .multicolumn .title {
+    font-size: 24px;
+    font-weight: 400;
+    font-family: inter;
+  }
 }
 
 @media screen and (max-width: 749px) {
@@ -173,8 +187,8 @@
 }
 
 .background-none .multicolumn-list:not(.slider) .center .multicolumn-card__info {
-  padding-left: 2.5rem;
-  padding-right: 2.5rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
 }
 
 @media screen and (max-width: 749px) {
@@ -195,8 +209,8 @@
 
   .background-none .multicolumn-list .multicolumn-card__info,
   .background-none .multicolumn-list:not(.slider) .center .multicolumn-card__info {
-    padding-left: 1.5rem;
-    padding-right: 1.5rem;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
   }
 }
 

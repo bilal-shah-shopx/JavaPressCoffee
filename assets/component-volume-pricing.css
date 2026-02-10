@@ -43,8 +43,8 @@ volume-pricing show-more-button {
 
 .product-form__input price-per-item,
 .price-per-item__container {
-  display: flex;
-  align-items: center;
+  /* display: flex; */
+  /* align-items: center; */
   gap: 1rem;
 }
 

@@ -3,7 +3,7 @@
 
   Usage:
   {% paginate results by 2 %}
-    {% render 'pagination', paginate: paginate, anchor: '#yourID' %}
+  {% render 'pagination', paginate: paginate, anchor: '#yourID' %}
   {% endpaginate %}
 
   Accepts:
@@ -11,68 +11,102 @@
   - anchor: {String} (optional) This can be added so that on page reload it takes you to wherever you've placed your anchor tag.
 {% endcomment %}
 
+{% style %}
+  .pagination__item {
+    background-color: #000;
+    color: #fff !important;
+    border-radius: 50%;
+    width: 40px !important;
+    height: 40px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s;
+  }
+
+  .pagination__item-arrow:hover {
+    background-color: #333;
+  }
+
+  .pagination__item--disabled {
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .pagination__item-arrow svg {
+    fill: currentColor;
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+  }
+
+  .pagination__item--prev .svg-wrapper svg {
+    transform: rotate(-90deg);
+  }
+  .pagination__item--next .svg-wrapper svg {
+    transform: rotate(90deg);
+  }
+  .pagination__item--disabled--prev .svg-wrapper svg {
+    transform: rotate(90deg);
+  }
+  .pagination__item--disabled--next .svg-wrapper svg {
+    transform: rotate(-90deg);
+  }
+{% endstyle %}
+
+
 {{ 'component-pagination.css' | asset_url | stylesheet_tag }}
 
 {%- if paginate.parts.size > 0 -%}
   <div class="pagination-wrapper" data-page="{{ paginate.current_page }}">
-    <nav class="pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+    <nav
+      class="pagination"
+      role="navigation"
+      aria-label="{{ 'general.pagination.label' | t }}">
       <ul class="pagination__list list-unstyled" role="list">
         {%- if paginate.previous -%}
           <li>
             <a
               href="{{ paginate.previous.url }}{{ anchor }}"
               class="pagination__item pagination__item--next pagination__item-arrow link motion-reduce"
-              aria-label="{{ 'general.pagination.previous' | t }}"
-            >
+              aria-label="{{ 'general.pagination.previous' | t }}">
               <span class="svg-wrapper">
-                {{- 'icon-caret.svg' | inline_asset_content -}}
+                {{ 'icon-caret.svg' | inline_asset_content }}
               </span>
             </a>
           </li>
-        {%- endif -%}
-
-        {%- for part in paginate.parts -%}
+        {%- else -%}
           <li>
-            {%- if part.is_link -%}
-              <a
-                href="{{ part.url }}{{ anchor }}"
-                class="pagination__item link"
-                aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
-              >
-                {{- part.title -}}
-              </a>
-            {%- else -%}
-              {%- if part.title == paginate.current_page -%}
-                <a
-                  role="link"
-                  aria-disabled="true"
-                  class="pagination__item pagination__item--current light"
-                  aria-current="page"
-                  aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
-                >
-                  {{- part.title -}}
-                </a>
-              {%- else -%}
-                <span class="pagination__item">{{ part.title }}</span>
-              {%- endif -%}
-            {%- endif -%}
+            <span class="pagination__item pagination__item-arrow pagination__item--disabled pagination__item--disabled--prev" aria-disabled="true">
+              <span class="svg-wrapper">
+                {{ 'icon-caret.svg' | inline_asset_content }}
+              </span>
+            </span>
           </li>
-        {%- endfor -%}
+        {%- endif -%}
 
         {%- if paginate.next -%}
           <li>
             <a
               href="{{ paginate.next.url }}{{ anchor }}"
               class="pagination__item pagination__item--prev pagination__item-arrow link motion-reduce"
-              aria-label="{{ 'general.pagination.next' | t }}"
-            >
+              aria-label="{{ 'general.pagination.next' | t }}">
               <span class="svg-wrapper">
-                {{- 'icon-caret.svg' | inline_asset_content -}}
+                {{ 'icon-caret.svg' | inline_asset_content }}
               </span>
             </a>
           </li>
+        {%- else -%}
+          <li>
+            <span class="pagination__item pagination__item-arrow pagination__item--disabled pagination__item--disabled--next" aria-disabled="true">
+              <span class="svg-wrapper">
+                {{ 'icon-caret.svg' | inline_asset_content }}
+              </span>
+            </span>
+          </li>
         {%- endif -%}
       </ul>
+
     </nav>
   </div>
 {%- endif -%}

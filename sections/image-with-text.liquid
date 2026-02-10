@@ -12,6 +12,150 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+  .custom-hero-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    position: relative;
+    color: {{ section.settings.heading_color }};
+    font-weight: {{ section.settings.heading_font_weight }};
+    font-size: {{ section.settings.heading_font_size }}px;
+    line-height: 0.7;
+    margin-bottom: 20px;
+    letter-spacing: 0;
+    z-index: 2;
+  }
+
+  .custom-hero-section-heading strong {
+    font-family: comforter;
+    z-index: 0;
+    position: relative;
+    font-size: {{ section.settings.perfect_font_size }}px;
+    color: {{ section.settings.perfect_color }};
+    font-weight: {{ section.settings.perfect_font_weight }};
+    transform: rotate(-7deg);
+    display: inline-block;
+    letter-spacing: 6px;
+    pointer-events: none;
+    margin-left: 4px;
+  }
+  .star-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-top: 1rem;
+  }
+  .star-rating svg {
+    width: 16px;
+    height: 16px;
+    fill: #DEB126;
+  }
+  .star-rating .star-empty {
+    fill: #ccc;
+  }
+  .custom-subtext {
+    font-family: inter;
+    font-size: 19px;
+    color: {{ section.settings.subtext_color }};
+    display: inline;
+    letter-spacing: 0;
+    font-weight: 100;
+  }
+  .custom-hero-section .rating-text-custom {
+    font-size: {{ section.settings.rating_text_font_size }}px;
+    color: {{ section.settings.rating_text_color }};
+    font-weight: {{ section.settings.rating_text_font_weight }};
+  }
+  .custom-hero-section a.button {
+    font-weight: {{ section.settings.button_font_weight }};
+    width: 100%;
+    border-radius: 5px;
+    font-size: 18px;
+    padding: 2rem 0;
+  }
+  .button:not([disabled]):hover:after {
+    box-shadow: none;
+  }
+  .button:after {
+    box-shadow: none;
+  }
+  .custom-image-layer-container {
+    position: relative;
+    width: 100%;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .custom-image-layer-container .bg-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0.3;
+  }
+  .custom-image-layer-container .coffee-image {
+    position: absolute;
+    width: 70%;
+    max-width: 500px;
+    height: auto;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .grayscale-bg {
+    filter: grayscale(100%);
+  }
+  @media screen and (max-width: 767px) {
+    .custom-hero-section-heading {
+      justify-content: center;
+    }
+    .custom-hero-section-heading {
+      font-size: 42px !important;
+    }
+    .custom-hero-section-heading strong {
+      font-size: 65px;
+      z-index: 2;
+      letter-spacing: 3px;
+    }
+    .custom-subtext {
+      font-size: 15px;
+    }
+    .image-with-text__content {
+      padding: 0;
+    }
+    .custom-hero-section a.button {
+      font-size: 15px;
+    }
+    .custom-hero-section .rating-text-custom {
+      font-size: 12px;
+    }
+    .star-rating {
+      justify-content: center;
+    }
+  }
+  @media screen and (min-width: 749px) and/* space */
+  (max-width: 989px) {
+    .custom-hero-section {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+    }
+    .custom-hero-section h2 {
+      justify-content: center;
+    }
+    .custom-hero-section .rte.subtext {
+      text-align: center;
+    }
+  }
+   @media screen and (min-width: 1024px) {
+    .custom-image-layer-container .bg-image {
+        object-fit: none;
+      }
+   }
+
+   @media screen and (min-width: 992px) {
+   }
 {%- endstyle -%}
 
 {%- liquid
@@ -24,39 +168,38 @@
   endif
 -%}
 
-<div class="section-{{ section.id }}-padding gradient color-{{ section.settings.section_color_scheme }}">
+<div
+  class="section-{{ section.id }}-padding gradient color-{{ section.settings.section_color_scheme }}"
+  style="background-color: {{ section.settings.custom_hero_section_bg }};"
+>
   <div class="page-width">
     <div class="image-with-text image-with-text--{{ section.settings.content_layout }} isolate{% if settings.text_boxes_border_thickness > 0 and settings.text_boxes_border_opacity > 0 and settings.media_border_thickness > 0 and settings.media_border_opacity > 0 %} collapse-borders{% endif %}{% unless section.settings.color_scheme == section.settings.section_color_scheme and settings.media_border_thickness > 0 and settings.text_boxes_shadow_opacity == 0 and settings.text_boxes_border_thickness == 0 or settings.text_boxes_border_opacity == 0 %} collapse-corners{% endunless %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
       <div class="image-with-text__grid grid grid--gapless grid--1-col grid--{% if section.settings.desktop_image_width == 'medium' %}2-col-tablet{% else %}3-col-tablet{% endif %}{% if section.settings.layout == 'text_first' %} image-with-text__grid--reverse{% endif %}">
         <div class="image-with-text__media-item image-with-text__media-item--{{ section.settings.desktop_image_width }} image-with-text__media-item--{{ section.settings.desktop_content_position }} grid__item">
-          <div
-            class="image-with-text__media image-with-text__media--{{ section.settings.height }} global-media-settings{% unless remove_color_classes %} gradient color-{{ section.settings.color_scheme }}{% else %} background-transparent{% endunless %}{% if section.settings.image != blank %} media{% else %} image-with-text__media--placeholder placeholder{% endif %}{% if section.settings.image_behavior != 'none' %} animate--{{ section.settings.image_behavior }}{% endif %}"
-            {% if section.settings.height == 'adapt' and section.settings.image != blank %}
-              style="padding-bottom: {{ 1 | divided_by: section.settings.image.aspect_ratio | times: 100 }}%;"
-            {% endif %}
-          >
-            {%- if section.settings.image != blank -%}
-              {%- if section.settings.image_behavior == 'ambient' or section.settings.image_behavior == 'zoom-in' -%}
-                {%- assign widths = '198, 432, 642, 900, 1284, 1800' -%}
-                {%- capture sizes -%}
-              (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 1.6667 }}px,
-              (min-width: 750px) calc((100vw - 130px) / 1.667), calc((100vw - 50px) / 1.667)
-            {%- endcapture -%}
-              {%- else -%}
-                {%- assign widths = '165, 360, 535, 750, 1070, 1500' -%}
-                {%- capture sizes -%}
-              (min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px,
-              (min-width: 750px) calc((100vw - 130px) / 2), calc((100vw - 50px) / 2)
-            {%- endcapture -%}
-              {%- endif -%}
-              {{
-                section.settings.image
-                | image_url: width: 1500
-                | image_tag: sizes: sizes, widths: widths, fetchpriority: fetch_priority
-              }}
-            {%- else -%}
-              {{ 'detailed-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
-            {%- endif -%}
+          <div class="image-with-text__media image-with-text__media--{{ section.settings.height }} custom-image-layer-container">
+            <picture>
+              {% if section.settings.background_image_mobile != blank %}
+                <source
+                  media="(max-width: 767px)"
+                  srcset="{{ section.settings.background_image_mobile | image_url }}"
+                >
+              {% endif %}
+              <img
+                src="{{ section.settings.background_image | image_url }}"
+                alt="Background Banner"
+                class="bg-image grayscale-bg"
+                loading="lazy"
+                width="auto"
+                height="auto"
+              >
+            </picture>
+            <img
+              src="{{ section.settings.foreground_image | image_url }}"
+              width="auto"
+              height="auto"
+              alt="Foreground Banner"
+              class="coffee-image"
+            >
           </div>
         </div>
         <div class="image-with-text__text-item grid__item">
@@ -64,42 +207,67 @@
             id="ImageWithText--{{ section.id }}"
             class="image-with-text__content image-with-text__content--{{ section.settings.desktop_content_position }} image-with-text__content--desktop-{{ section.settings.desktop_content_alignment }} image-with-text__content--mobile-{{ section.settings.mobile_content_alignment }} image-with-text__content--{{ section.settings.height }} content-container{% unless remove_color_classes %} gradient color-{{ section.settings.color_scheme }}{% else %} background-transparent{% endunless %}"
           >
-            {%- for block in section.blocks -%}
-              {% case block.type %}
-                {%- when 'heading' -%}
-                  <h2
-                    class="image-with-text__heading inline-richtext {{ block.settings.heading_size }}"
-                    {{ block.shopify_attributes }}
-                  >
-                    {{ block.settings.heading }}
-                  </h2>
-                {%- when 'caption' -%}
-                  <p
-                    class="image-with-text__text image-with-text__text--caption {{ block.settings.text_style }} {{ block.settings.text_style }}--{{ block.settings.text_size }} {{ block.settings.text_style }}"
-                    {{ block.shopify_attributes }}
-                  >
-                    {{ block.settings.caption | escape }}
-                  </p>
-                {%- when 'text' -%}
-                  <div class="image-with-text__text rte {{ block.settings.text_style }}" {{ block.shopify_attributes }}>
-                    {{ block.settings.text }}
-                  </div>
-                {%- when 'button' -%}
-                  {%- if block.settings.button_label != blank -%}
-                    <a
-                      {% if block.settings.button_link == blank %}
-                        role="link" aria-disabled="true"
-                      {% else %}
+            {%- if section.settings.enable_custom_hero -%}
+              <div class="custom-hero-section">
+                {% for block in section.blocks %}
+                  {% if block.type == 'heading' %}
+                    <h2 class="custom-hero-section-heading">
+                      {{ block.settings.heading }}
+                    </h2>
+                  {% endif %}
+                  {% if block.type == 'text' %}
+                    <p class="custom-subtext rte">
+                      Discover your tailored at home coffee products & <br>
+                      routine as we are your <strong>100% FREE Coffee Concierge!</strong>
+                    </p>
+                  {% endif %}
+                  <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 1rem;">
+                    {% if block.type == 'button' %}
+                      <a
                         href="{{ block.settings.button_link }}"
+                        class="button"
+                        style="background-color: {{ section.settings.button1_bg }}; color: {{ section.settings.button1_color }};"
+                      >
+                        {{ block.settings.button_label | upcase }}
+                      </a>
+                    {% endif %}
+                    {% if block.type == 'button2' %}
+                      <a
+                        href="{{ block.settings.button_link }}"
+                        class="button"
+                        style="background-color: {{ section.settings.button2_bg }}; color: {{ section.settings.button2_color }}; text-align: center;"
+                      >
+                        {{ block.settings.button_label }}
+                      </a>
+                    {% endif %}
+                  </div>
+                {% endfor %}
+                <div class="star-rating">
+                  <div style="display: flex;">
+                    {%- for i in (1..5) -%}
+                      {% if i <= section.settings.stars_count %}
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                          <path d="M12 17.27L18.18 21 16.54 13.97 22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
+                      {% else %}
+                        <svg
+                          class="star-empty"
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                        >
+                          <path d="M12 17.27L18.18 21 16.54 13.97 22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                        </svg>
                       {% endif %}
-                      class="button{% if block.settings.button_style_secondary %} button--secondary{% else %} button--primary{% endif %}"
-                      {{ block.shopify_attributes }}
-                    >
-                      {{ block.settings.button_label | escape }}
-                    </a>
-                  {%- endif -%}
-              {%- endcase -%}
-            {%- endfor -%}
+                    {%- endfor -%}
+                  </div>
+                  <div>
+                    <span class="rte rating-text-custom" style="margin-left: 0.5rem;">
+                      {{ section.settings.custom_rating_text }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
           </div>
         </div>
       </div>
@@ -115,6 +283,21 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mobile",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "image_picker",
+      "id": "foreground_image",
+      "label": "Foreground Image"
+    },
     {
       "type": "image_picker",
       "id": "image",
@@ -203,7 +386,7 @@
     {
       "type": "header",
       "content": "t:sections.image-with-text.settings.header.content"
-    }, 
+    },
     {
       "type": "select",
       "id": "content_layout",
@@ -219,7 +402,7 @@
       ],
       "default": "no-overlap",
       "label": "t:sections.image-with-text.settings.content_layout.label"
-    },       
+    },
     {
       "type": "select",
       "id": "desktop_content_position",
@@ -283,7 +466,7 @@
     {
       "type": "header",
       "content": "t:sections.image-with-text.settings.header_colors.content"
-    },        
+    },
     {
       "type": "color_scheme",
       "id": "section_color_scheme",
@@ -319,13 +502,173 @@
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 36
+    },
+    {
+      "type": "color",
+      "id": "custom_hero_section_bg",
+      "label": "Section Background Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_custom_hero",
+      "default": true,
+      "label": "Enable Custom Hero Layout"
+    },
+    {
+      "type": "color",
+      "id": "button1_bg",
+      "default": "#ef4444",
+      "label": "Button 1 Background Color"
+    },
+    {
+      "type": "color",
+      "id": "button1_color",
+      "default": "#ffffff",
+      "label": "Button 1 Text Color"
+    },
+    {
+      "type": "color",
+      "id": "button2_bg",
+      "default": "#134e4a",
+      "label": "Button 2 Background Color"
+    },
+    {
+      "type": "color",
+      "id": "button2_color",
+      "default": "#ffffff",
+      "label": "Button 2 Text Color"
+    },
+    {
+      "type": "range",
+      "id": "stars_count",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "default": 5,
+      "label": "Number of Yellow Stars"
+    },
+    {
+      "type": "text",
+      "id": "custom_rating_text",
+      "default": "4.9/5.00 (Serviced 6,000,000+ Coffee Lovers)",
+      "label": "Rating Text"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_size",
+      "label": "Heading font size (all except 'Perfect')",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color (all except 'Perfect')",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "perfect_font_size",
+      "label": "Font size for 'Perfect'",
+      "min": 10,
+      "max": 100,
+      "step": 1,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "perfect_color",
+      "label": "Color for 'Perfect'",
+      "default": "#FACC15"
+    },
+    {
+      "type": "range",
+      "id": "subtext_font_size",
+      "label": "Subtext + Bold text font size",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "subtext_color",
+      "label": "Subtext + Bold text color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "range",
+      "id": "rating_text_font_size",
+      "label": "Font size for text below rating",
+      "min": 10,
+      "max": 40,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "rating_text_color",
+      "label": "Text color below rating",
+      "default": "#000"
+    },
+    {
+      "type": "range",
+      "id": "heading_font_weight",
+      "label": "Font weight - Heading",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "perfect_font_weight",
+      "label": "Font weight - 'Perfect'",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 700
+    },
+    {
+      "type": "range",
+      "id": "subtext_font_weight",
+      "label": "Font weight - Subtext + Bold text",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "rating_text_font_weight",
+      "label": "Font weight - Text after stars",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "button_font_weight",
+      "label": "Font weight - Both Buttons",
+      "min": 100,
+      "max": 900,
+      "step": 100,
+      "default": 700
     }
   ],
   "blocks": [
     {
       "type": "heading",
       "name": "t:sections.image-with-text.blocks.heading.name",
-      "limit": 1,
+      "limit": 5,
       "settings": [
         {
           "type": "inline_richtext",
@@ -418,7 +761,7 @@
       "limit": 1,
       "settings": [
         {
-          "type": "richtext",
+          "type": "inline_richtext",
           "id": "text",
           "default": "t:sections.image-with-text.blocks.text.settings.text.default",
           "label": "t:sections.image-with-text.blocks.text.settings.text.label"
@@ -444,7 +787,7 @@
     {
       "type": "button",
       "name": "t:sections.image-with-text.blocks.button.name",
-      "limit": 1,
+      "limit": 2,
       "settings": [
         {
           "type": "text",
@@ -463,6 +806,24 @@
           "id": "button_style_secondary",
           "default": false,
           "label": "t:sections.image-with-text.blocks.button.settings.outline_button.label"
+        }
+      ]
+    },
+    {
+      "type": "button2",
+      "name": "Button2",
+      "settings": [
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button text",
+          "default": "TAKE YOUR FREE SURVEY NOW →"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link",
+          "default": "/"
         }
       ]
     }

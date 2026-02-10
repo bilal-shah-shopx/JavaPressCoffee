@@ -28,6 +28,18 @@
   endif
 -%}
 
+{% style  %} 
+.select .svg-wrapper {
+  right: 8px !important;
+}
+
+.facet-summary-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+{% endstyle %}
+
 <div class="facets-container{% if filter_type == 'drawer' %} facets-container-drawer{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
   {%- if filter_type == 'vertical' or filter_type == 'horizontal' -%}
     <facet-filters-form class="facets small-hide">
@@ -137,7 +149,7 @@
                       class="facets__summary caption-large focus-offset"
                       aria-label="{{ filter.label | escape }} ({{ 'products.facets.filters_selected.one' | t: count: filter.active_values.size }})"
                     >
-                      <div>
+                      <div class="facet-summary-wrapper">
                         <span class="facets__summary-label">
                           {{- filter.label | escape }}
                           {%- if filter_type == 'vertical' -%}
@@ -151,7 +163,7 @@
                             {{ 'products.facets.filter_and_operator_subtitle' | t }}
                           </span>
                         {%- endif -%}
-                        {{- 'icon-caret.svg' | inline_asset_content -}}
+                        <svg width="10" height="5" viewBox="0 0 10 5" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0 0L5 5L10 0H0Z" fill="#424242"></path> </svg>
                       </div>
                     </summary>
                     <div
@@ -305,9 +317,9 @@
                     {% endif %}
                   >
                     <summary class="facets__summary caption-large focus-offset">
-                      <div>
+                      <div class="facet-summary-wrapper">
                         <span>{{ filter.label | escape }}</span>
-                        {{- 'icon-caret.svg' | inline_asset_content -}}
+                        <svg width="10" height="5" viewBox="0 0 10 5" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0 0L5 5L10 0H0Z" fill="#424242"></path> </svg>
                       </div>
                     </summary>
                     <div
@@ -387,7 +399,7 @@
           {% comment %} Sorting and product count are the last elements when filter type is horizontal {% endcomment %}
           {%- if enable_sorting -%}
             <div class="facet-filters sorting caption">
-              <div class="facet-filters__field">
+              <div class="facet-filters__field facet-sort-main">
                 <h2 class="facet-filters__label caption-large text-body">
                   <label for="SortBy">{{ 'products.facets.sort_by_label' | t }}</label>
                 </h2>
@@ -410,9 +422,7 @@
                       </option>
                     {%- endfor -%}
                   </select>
-                  <span class="svg-wrapper">
-                    {{- 'icon-caret.svg' | inline_asset_content -}}
-                  </span>
+                  <svg class="svg-wrapper" width="10" height="5" viewBox="0 0 10 5" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M0 0L5 5L10 0H0Z" fill="#424242"></path> </svg>
                 </div>
               </div>
             </div>
@@ -747,7 +757,11 @@
                           {{- 'icon-caret.svg' | inline_asset_content -}}
                         </span>
                       </div>
+                      <span class="mobile-facets__arrow">
+                        {{- 'icon-arrow.svg' | inline_asset_content -}}
+                      </span>
                     </div>
+
                   </div>
                 </div>
               {%- endif -%}
@@ -761,6 +775,7 @@
                 <button
                   type="button"
                   class="button button--primary"
+                  style="background-color: red;"
                   onclick="this.closest('.mobile-facets__wrapper').querySelector('summary').click()"
                 >
                   {{ 'products.facets.apply' | t }}

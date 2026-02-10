@@ -82,21 +82,9 @@
           "label": "TikTok",
           "info": "https://tiktok.com/@shopify"
         },
-        "social_tumblr_link": {
-          "label": "Tumblr",
-          "info": "https://shopify.tumblr.com"
-        },
-        "social_snapchat_link": {
-          "label": "Snapchat",
-          "info": "https://www.snapchat.com/add/shopify"
-        },
         "social_youtube_link": {
           "label": "YouTube",
           "info": "https://www.youtube.com/shopify"
-        },
-        "social_vimeo_link": {
-          "label": "Vimeo",
-          "info": "https://vimeo.com/shopify"
         },
         "header": {
           "content": "Účty na sociálních sítích"
@@ -998,7 +986,7 @@
         },
         "enable_customer_avatar": {
           "label": "Avatar zákaznického účtu",
-          "info": "Viditelné pouze v případě, kdy jsou zákazníci přihlášeni přes Shop. [Spravovat zákaznické účty](/admin/settings/customer_accounts)"
+          "info": "Viditelné pouze v případě, kdy jsou zákazníci přihlášeni do aplikace Shop. [Spravovat zákaznické účty](/admin/settings/customer_accounts)"
         },
         "header__utilities": {
           "content": "Veřejné služby"

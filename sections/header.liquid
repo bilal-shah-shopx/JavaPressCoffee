@@ -17,9 +17,13 @@
 {%- endif -%}
 
 <style>
+  :root {
+    --cart-count-bubble-bg: {{ section.settings.cart_count_bubble_bg }};
+    --cart-count-bubble-text: {{ section.settings.cart_count_bubble_text }};
+  }
+
   header-drawer {
     justify-self: start;
-    margin-left: -1.2rem;
   }
 
   {%- if section.settings.sticky_header_type == 'reduce-logo-size' -%}
@@ -58,7 +62,7 @@
   .list-menu__item {
     display: flex;
     align-items: center;
-    line-height: calc(1 + 0.3 / var(--font-body-scale));
+    /* line-height: calc(1 + 0.3 / var(--font-body-scale)); */
   }
 
   .list-menu__item--link {
@@ -74,11 +78,64 @@
       padding-top: 0.5rem;
     }
   }
+
+  summary.header__menu-item::after,
+  summary.header__menu-item .icon-caret {
+    display: none !important;
+  }
+
+  .header .header__menu-item {
+    font-size: {{ section.settings.menu_font_size }}px !important;
+    color: {{ section.settings.menu_color }} !important;
+  }
+
+  .header__heading .h2 {
+    font-size: {{ section.settings.logo_font_size }}px;
+  }
+
+  .header .list-menu__item--link {
+    font-size: {{ section.settings.menu_font_size }}px;
+    color: {{ section.settings.menu_color }};
+  }
+
+.header .header__menu-item {
+  font-size: {{ section.settings.menu_font_size }}px !important;
+  color: {{ section.settings.menu_color }} !important;
+}
+
+.header__submenu .header__menu-item {
+  color: {{ section.settings.submenu_item_color }} !important;
+}
+
+.header__submenu .header__menu-item:hover {
+  background-color: {{ section.settings.submenu_hover_bg }} !important;
+  color: {{ section.settings.submenu_item_hover_color }} !important;
+}
+.header__submenu-items:first-child .header__menu-item {
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+}
+.header__submenu-items:last-child .header__menu-item {
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+
+.header__menu-item.header__active-menu-item {
+  color: {{ section.settings.menu_active_color }} !important;
+  font-weight: bold;
+}
+
+@media (max-width: 750px) {
+    .header__heading .h2,
+    .header-comforter {
+    font-size: 24px !important;
+  }
+}
 </style>
 
 {%- style -%}
   .header {
-    padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px 3rem {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px 3rem;
+    padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px 2rem {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px 2rem;
   }
 
   .section-header {
@@ -90,14 +147,17 @@
     .section-header {
       margin-bottom: {{ section.settings.margin_bottom }}px;
     }
+    
   }
 
   @media screen and (min-width: 990px) {
     .header {
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
+      display: flex;
     }
   }
+  
 {%- endstyle -%}
 
 <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
@@ -128,7 +188,7 @@
     assign social_links = false
     assign localization_forms = false
 
-    if settings.social_twitter_link != blank or settings.social_facebook_link != blank or settings.social_pinterest_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_vimeo_link != blank or settings.social_tiktok_link != blank or settings.social_tumblr_link != blank or settings.social_snapchat_link != blank
+    if settings.social_twitter_link != blank or settings.social_facebook_link != blank or settings.social_pinterest_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_tiktok_link != blank
       assign social_links = true
     endif
 
@@ -143,7 +203,6 @@
       endif
 
       if section.settings.logo_position == 'top-center' or section.settings.menu == blank
-        render 'header-search', input_id: 'Search-In-Modal-1'
       endif
     -%}
 
@@ -172,7 +231,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="header-comforter comforter-font h2" style="font-size: 32px;">{{ shop.name }}</span>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -215,7 +274,7 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="h2 comforter-font" style="font-size: 32px;">{{ shop.name }}</span>
         {%- endif -%}
       </a>
       {%- if request.page_type == 'index' -%}
@@ -225,7 +284,7 @@
 
     <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
       <div class="desktop-localization-wrapper">
-        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+        {%- if section.settings.enable_country_selector and section.settings.show_country_selector_desktop and localization.available_countries.size > 1 -%}
           <localization-form class="small-hide medium-hide" data-prevent-hide>
             {%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}
               <div>
@@ -247,36 +306,6 @@
           </localization-form>
         {%- endif -%}
       </div>
-      {% render 'header-search', input_id: 'Search-In-Modal' %}
-
-      {%- if shop.customer_accounts_enabled -%}
-        <a
-          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
-          class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}"
-          rel="nofollow"
-        >
-          {%- if section.settings.enable_customer_avatar -%}
-            <account-icon>
-              {%- if customer and customer.has_avatar? -%}
-                {{ customer | avatar }}
-              {%- else -%}
-                <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-              {%- endif -%}
-            </account-icon>
-          {%- else -%}
-            <span class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
-          {%- endif -%}
-          <span class="visually-hidden">
-            {%- liquid
-              if customer
-                echo 'customer.account_fallback' | t
-              else
-                echo 'customer.log_in' | t
-              endif
-            -%}
-          </span>
-        </a>
-      {%- endif -%}
 
       {%- for block in section.blocks -%}
         {%- case block.type -%}
@@ -301,6 +330,9 @@
           </div>
         {%- endif -%}
       </a>
+      <a href="/collections/coffees" class="custom-button custom-button--desktop">SHOP NOW →</a>
+      <a href="/collections/coffees" class="custom-button custom-button--mobile">SHOP</a>
+
     </div>
   </header>
 </{{ header_tag }}>
@@ -419,7 +451,9 @@
 
     closeSearchModal() {
       this.searchModal = this.searchModal || this.header.querySelector('details-modal');
-      this.searchModal.close(false);
+      if (this.searchModal) {
+        this.searchModal.close(false);
+      }
     }
   }
 
@@ -436,14 +470,11 @@
     {% endif %}
     "sameAs": [
       {{ settings.social_twitter_link | json }},
-      {{ settings.social_facebook_link | json }},
       {{ settings.social_pinterest_link | json }},
       {{ settings.social_instagram_link | json }},
       {{ settings.social_tiktok_link | json }},
-      {{ settings.social_tumblr_link | json }},
-      {{ settings.social_snapchat_link | json }},
-      {{ settings.social_youtube_link | json }},
-      {{ settings.social_vimeo_link | json }}
+      {{ settings.social_facebook_link | json }},
+      {{ settings.social_youtube_link | json }}
     ],
     "url": {{ request.origin | append: page.url | json }}
   }
@@ -598,6 +629,12 @@
     },
     {
       "type": "checkbox",
+      "id": "show_country_selector_desktop",
+      "default": true,
+      "label": "Show country/region selector on desktop"
+    },
+    {
+      "type": "checkbox",
       "id": "enable_language_selector",
       "default": true,
       "label": "t:sections.header.settings.enable_language_selector.label",
@@ -633,7 +670,7 @@
       "id": "padding_top",
       "min": 0,
       "max": 36,
-      "step": 4,
+      "step": 1,
       "unit": "px",
       "label": "t:sections.all.padding.padding_top",
       "default": 20
@@ -643,11 +680,65 @@
       "id": "padding_bottom",
       "min": 0,
       "max": 36,
-      "step": 4,
+      "step": 1,
       "unit": "px",
       "label": "t:sections.all.padding.padding_bottom",
       "default": 20
-    }
+    },
+    {
+  "type": "range",
+  "id": "logo_font_size",
+  "label": "Logo Font Size (px)",
+  "min": 10,
+  "max": 80,
+  "step": 1,
+  "default": 32
+},
+{
+  "type": "range",
+  "id": "menu_font_size",
+  "label": "Menu Items Font Size (px)",
+  "min": 10,
+  "max": 40,
+  "step": 1,
+  "default": 16
+},
+{
+  "type": "color",
+  "id": "menu_color",
+  "label": "Menu Items Text Color"
+},
+{
+  "type": "color",
+  "id": "submenu_item_color",
+  "label": "Submenu Item Text Color"
+},
+{
+  "type": "color",
+  "id": "submenu_hover_bg",
+  "label": "Submenu Item Hover Background Color"
+},
+{
+  "type": "color",
+  "id": "submenu_item_hover_color",
+  "label": "Submenu Item Hover Text Color"
+},
+{
+  "type": "color",
+  "id": "menu_active_color",
+  "label": "Active Menu Item Text Color"
+},{
+  "label": "Cart Count Bubble Background",
+  "id": "cart_count_bubble_bg",
+  "type": "color",
+  "default": "#EF4444"
+},
+{
+  "label": "Cart Count Bubble Text Color",
+  "id": "cart_count_bubble_text",
+  "type": "color",
+  "default": "#ffffff"
+}
   ],
   "blocks": [
     {

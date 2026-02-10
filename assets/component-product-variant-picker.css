@@ -1,5 +1,12 @@
 variant-selects {
-  display: block;
+  display: flex !important;
+  gap: 30px;
+}
+
+.product-form__input {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0px !important;
 }
 
 .product--no-media .product-form__input--pill,

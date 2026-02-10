@@ -82,22 +82,12 @@
           "label": "TikTok",
           "info": "https://tiktok.com/@shopify"
         },
-        "social_tumblr_link": {
-          "label": "Tumblr",
-          "info": "https://shopify.tumblr.com"
-        },
-        "social_snapchat_link": {
-          "label": "Snapchat",
-          "info": "https://www.snapchat.com/add/shopify"
-        },
+       
         "social_youtube_link": {
           "label": "YouTube",
           "info": "https://www.youtube.com/shopify"
         },
-        "social_vimeo_link": {
-          "label": "Vimeo",
-          "info": "https://vimeo.com/shopify"
-        },
+       
         "header": {
           "content": "ソーシャルアカウント"
         }
@@ -911,7 +901,7 @@
           "content": "ユーティリティー"
         },
         "enable_follow_on_shop": {
-          "label": "Shopでフォロー",
+          "label": "Shopでフォローする",
           "info": "Shop Payを有効にする必要があります。[詳しくはこちら](https://help.shopify.com/manual/online-store/themes/customizing-themes/follow-on-shop)"
         }
       }
@@ -3176,7 +3166,7 @@
     "main-login": {
       "name": "ログイン",
       "shop_login_button": {
-        "enable": "[Shopでログイン] を有効にする"
+        "enable": "[Shopにログインする] を有効にする"
       }
     },
     "main-order": {

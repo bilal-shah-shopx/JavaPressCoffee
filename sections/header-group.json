@@ -17,22 +17,46 @@
         "announcement-bar-0": {
           "type": "announcement",
           "settings": {
-            "text": "Welcome to our store",
-            "link": ""
+            "text": "We are here to help as your coffee concierge!",
+            "highlighted_text": "TAKE THE SURVEY",
+            "highlighted_link": "/",
+            "link": "",
+            "text_font_weight": "normal",
+            "text_color": "#424242",
+            "highlight_font_weight": "600",
+            "highlight_color": "#d93232"
+          }
+        },
+        "announcement_GUMJJe": {
+          "type": "announcement",
+          "settings": {
+            "text": "We are here to help as your coffee concierge!",
+            "highlighted_text": "TAKE THE SURVEY",
+            "highlighted_link": "https://www.google.com",
+            "link": "",
+            "text_font_weight": "normal",
+            "text_color": "#424242",
+            "highlight_font_weight": "600",
+            "highlight_color": "#d93232"
           }
         }
       },
       "block_order": [
-        "announcement-bar-0"
+        "announcement-bar-0",
+        "announcement_GUMJJe"
       ],
+      "custom_css": [],
       "settings": {
-        "auto_rotate": false,
+        "auto_rotate": true,
         "change_slides_speed": 5,
         "color_scheme": "scheme-1",
         "show_line_separator": true,
         "show_social": false,
         "enable_country_selector": false,
-        "enable_language_selector": false
+        "enable_language_selector": false,
+        "background_color": "#d3d3d3",
+        "font_size_desktop": 14,
+        "font_size_mobile": 11
       }
     },
     "header": {
@@ -47,11 +71,21 @@
         "color_scheme": "scheme-1",
         "menu_color_scheme": "scheme-1",
         "enable_country_selector": true,
+        "show_country_selector_desktop": false,
         "enable_language_selector": true,
         "enable_customer_avatar": true,
         "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "padding_top": 10,
+        "padding_bottom": 10,
+        "logo_font_size": 32,
+        "menu_font_size": 16,
+        "menu_color": "#424242",
+        "submenu_item_color": "#424242",
+        "submenu_hover_bg": "#05433f",
+        "submenu_item_hover_color": "#ffffff",
+        "menu_active_color": "#121212",
+        "cart_count_bubble_bg": "#ef4444",
+        "cart_count_bubble_text": "#ffffff"
       }
     }
   },

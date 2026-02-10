@@ -1,0 +1,55 @@
+{% assign filled_color = filled_color | default: '#DEB126' %}
+{% assign empty_color = empty_color | default: '#e5e7eb' %}
+
+{% style %}
+  @media (max-width: 370px) {
+    .custom-stars-reviews {
+      flex-direction: column;
+      align-items: flex-start !important;
+    }
+  }
+{% endstyle %}
+
+{% if rating %}
+  {% assign filled_stars = rating | round %}
+  <div class="custom-rating" style="display: flex; align-items: center; gap: 0.5rem;">
+    <div class="stars" style="display: flex; gap: 0px;">
+      {% for i in (1..5) %}
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="{% if i <= filled_stars %}{{ filled_color }}{% else %}{{ empty_color }}{% endif %}"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" />
+        </svg>
+      {% endfor %}
+    </div>
+    <span style="font-weight: bold; font-size: 12px; color: #424242;">
+      {{ rating }}/5.00{% if reviews %}
+        ( {{ reviews }} Reviews ){% endif %}
+    </span>
+  </div>
+
+{% elsif stars_amount %}
+  {% assign fixed_stars = stars_amount | plus: 0 %}
+  <div class="custom-rating custom-stars-reviews" style="display: flex; align-items: center; gap: 0.5rem;">
+    <div class="stars" style="display: flex; gap: 0px;">
+      {% for i in (1..5) %}
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="{% if i <= fixed_stars %}{{ filled_color }}{% else %}{{ empty_color }}{% endif %}"
+          xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 17.27L18.18 21L16.54 13.97L22 9.24L14.81 8.63L12 2L9.19 8.63L2 9.24L7.46 13.97L5.82 21L12 17.27Z" />
+        </svg>
+      {% endfor %}
+    </div>
+    {% if reviews %}
+      <span style="font-weight: bold; font-size: 12px; color: #424242;">
+        ( {{ reviews }} Reviews )
+      </span>
+    {% endif %}
+  </div>
+{% endif %}

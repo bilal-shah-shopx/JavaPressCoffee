@@ -1,0 +1,150 @@
+{% style %}
+  .coffee-benefits-section {
+    padding: 4rem 1rem;
+    text-align: center;
+    color: #fff;
+  }
+
+  .coffee-benefits-heading {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 4rem;
+    letter-spacing: 0;
+  }
+
+  .coffee-benefits-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    letter-spacing: 0;
+    gap: 2rem;
+  }
+
+  .benefit-item {
+    max-width: 270px;
+    margin: 0 auto;
+  }
+
+  .benefit-icon {
+    width: 60px;
+    height: auto;
+    margin-bottom: 1rem;
+  }
+
+  .benefit-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0;
+    text-transform: capitalize;
+  }
+
+  .benefit-text {
+    font-size: 14px;
+    letter-spacing: 0;
+    font-weight: 500;
+    text-transform: capitalize;
+  }
+
+  @media (max-width: 767px) {
+    .coffee-benefits-heading {
+      font-size: 24px;
+    }
+    .benefit-item {
+      max-width: 100%;
+    }
+  }
+{% endstyle %}
+
+<div class="coffee-benefits-section" style="background-color: {{ section.settings.bg_color }};">
+  <div class="page-width">
+    <h2 class="coffee-benefits-heading" style="color: {{ section.settings.heading_color }};">
+      {{ section.settings.main_heading }}
+    </h2>
+    <div class="coffee-benefits-grid">
+      {% for block in section.blocks %}
+        <div class="benefit-item">
+          {% if block.settings.icon != blank %}
+            <img
+              src="{{ block.settings.icon | image_url }}"
+              alt="{{ block.settings.title }}"
+              class="benefit-icon">
+          {% endif %}
+          <h3 class="benefit-title" style="color: {{ section.settings.text_color }};">
+            {{ block.settings.title }}
+          </h3>
+          <p class="benefit-text" style="color: {{ section.settings.text_color }};">
+            {{ block.settings.text }}
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Coffee Benefits Section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "main_heading",
+        "label": "Main Heading",
+        "default": "Why 100,000 Coffee Drinkers Have Switched To OrganicCoffee"
+      }, {
+        "type": "color",
+        "id": "bg_color",
+        "label": "Background Color",
+        "default": "#075D57"
+      }, {
+        "type": "color",
+        "id": "heading_color",
+        "label": "Heading Text Color",
+        "default": "#FFFFFF"
+      }, {
+        "type": "color",
+        "id": "text_color",
+        "label": "Text Color",
+        "default": "#EAEAEA"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "benefit",
+        "name": "Benefit Item",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "icon",
+            "label": "Icon Image"
+          }, {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          }, {
+            "type": "textarea",
+            "id": "text",
+            "label": "Subtext"
+          }
+        ]
+      }
+    ],
+    "max_blocks": 4,
+    "presets": [
+      {
+        "name": "Coffee Benefits",
+        "blocks": [
+          {
+            "type": "benefit"
+          }, {
+            "type": "benefit"
+          }, {
+            "type": "benefit"
+          }, {
+            "type": "benefit"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

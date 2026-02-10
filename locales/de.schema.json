@@ -82,21 +82,9 @@
           "label": "TikTok",
           "info": "https://vimeo.com/shopify"
         },
-        "social_tumblr_link": {
-          "label": "Tumblr",
-          "info": "http://shopify.tumblr.com"
-        },
-        "social_snapchat_link": {
-          "label": "Snapchat",
-          "info": "https://www.snapchat.com/add/shopify"
-        },
         "social_youtube_link": {
           "label": "YouTube",
           "info": "https://www.youtube.com/shopify"
-        },
-        "social_vimeo_link": {
-          "label": "Vimeo",
-          "info": "https://vimeo.com/shopify"
         },
         "header": {
           "content": "Social-Media-Konten"
@@ -3176,7 +3164,7 @@
     "main-login": {
       "name": "Login",
       "shop_login_button": {
-        "enable": "Schaltfläche „Mit Shop anmelden“ aktivieren"
+        "enable": "\"Mit Shop anmelden\" aktivieren"
       }
     },
     "main-order": {

@@ -28,17 +28,92 @@
   {% endunless %}
 
   {%- style -%}
-    .section-{{ section.id }}-padding {
-      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-    }
+     .section-{{ section.id }}-padding {
+       padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+       padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+     }
 
-    @media screen and (min-width: 750px) {
-      .section-{{ section.id }}-padding {
-        padding-top: {{ section.settings.padding_top }}px;
-        padding-bottom: {{ section.settings.padding_bottom }}px;
-      }
-    }
+     .quantity__button {
+       background-color: #F2F2F2;
+     }
+     .quantity:after,
+     .product-form__submit {
+       border-radius: 5px !important;
+     }
+     .product-form__submit {
+       background-color: #EF4444;
+       font-size: 18px;
+       font-weight: 700;
+     }
+
+     .product-form__quantity{
+       display: flex;
+     }
+
+     .product-form__input{
+       display: flex;
+       gap: 20px;
+       width: 100%;
+     }
+
+     .select__select {
+       appearance: none;
+       background-image: url("data:image/svg+xml;utf8,<svg fill='black' height='20' viewBox='0 0 24 24' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M7 10l5 5 5-5z'/></svg>");
+       background-repeat: no-repeat;
+       background-position: right 10px center;
+     }
+
+     @media screen and (max-width: 576px){
+        .product-form__input{
+          width: 100% !important;
+          max-width: 100% !important;
+        }
+     }
+
+    @media screen and (max-width: 992px){
+         .product-form__quantity {
+       width: 100vw !important;
+       max-width: 96.5vw !important;
+     }
+     }
+
+     @media screen and (min-width: 992px){
+       .product-detail{
+         flex-direction: row;
+       }
+
+         .product-form__quantity {
+           display: flex !important;
+          flex-direction: row !important;
+          gap: 30px !important;
+       width: 50vw !important;
+       max-width: 100% !important;
+     }
+     }
+
+     @media screen and (min-width: 750px) {
+       .section-{{ section.id }}-padding {
+         padding-top: {{ section.settings.padding_top }}px;
+         padding-bottom: {{ section.settings.padding_bottom }}px;
+       }
+     }
+
+     @media screen and (max-width: 767px) {
+       .product-form__quantity {
+         gap: 0 !important;
+         flex-direction: column;
+       }
+       .quantity {
+         width: 100% !important;
+       }
+       variant-selects {
+         gap: 0 !important;
+         flex-direction: column !important;
+       }
+       .product-form__submit {
+         font-size: 14px;
+       }
+     }
   {%- endstyle -%}
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
@@ -102,10 +177,22 @@
                   <p
                     class="product__text inline-richtext{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}"
                     {{ block.shopify_attributes }}
+                    style="font-size:16px; font-weight: 500; border-bottom: 1px solid #F0F0F0; letter-spacing: 0;"
                   >
                     {{- block.settings.text -}}
                   </p>
+                {%- when 'description' -%}
+                  {%- if product.description != blank -%}
+                    <div
+                      class="product__description rte quick-add-hidden inline-richtext"
+                      {{ block.shopify_attributes }}
+                      style="font-size:16px; font-weight: 500; border-bottom: 1px solid #F0F0F0; letter-spacing: 0; margin: 1rem 0;"
+                    >
+                      {{ product.description }}
+                    </div>
+                  {%- endif -%}
                 {%- when 'title' -%}
+                  {% render 'product-badges' %}
                   <h2 class="product__title {{ block.settings.heading_size }}" {{ block.shopify_attributes }}>
                     {%- unless placeholder -%}
                       {{ product.title | escape }}
@@ -113,8 +200,13 @@
                       {{ 'onboarding.product_title' | t }}
                     {%- endunless -%}
                   </h2>
+                  {% render 'product-stars-rating', rating: 4.9, reviews: 117 %}
                 {%- when 'price' -%}
-                  <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+                  <div
+                    id="price-{{ section.id }}"
+                    role="status"
+                    {{ block.shopify_attributes }}
+                  >
                     {%- render 'price',
                       product: product,
                       placeholder: placeholder,
@@ -123,6 +215,11 @@
                       price_class: 'price--large'
                     -%}
                   </div>
+                  <p>
+                    Pure Vitamin C easily dissolvable in liquids for gentle ingestion and improved absorption.
+                    Rigorously tested to ensure freedom from GMOs, corn, and other impurities.
+                  </p>
+
                   {%- if product.quantity_price_breaks_configured? -%}
                     <div class="volume-pricing-note" id="Volume-Note-{{ section.id }}">
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
@@ -145,7 +242,11 @@
                   {%- unless placeholder -%}
                     <div {{ block.shopify_attributes }}>
                       {%- form 'product', product -%}
-                        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+                        <input
+                          type="hidden"
+                          name="id"
+                          value="{{ product.selected_or_first_available_variant.id }}"
+                        >
                         {{ form | payment_terms }}
                       {%- endform -%}
                     </div>
@@ -166,37 +267,32 @@
                     class="product-form__input product-form__quantity{% if settings.inputs_shadow_vertical_offset != 0 and settings.inputs_shadow_vertical_offset < 0 %} product-form__quantity-top{% endif %}"
                     {{ block.shopify_attributes }}
                   >
-                    {% comment %} TODO: enable theme-check once `item_count_for_variant` is accepted as valid filter {% endcomment %}
-                    {% # theme-check-disable %}
                     {%- assign cart_qty = cart
                       | item_count_for_variant: product.selected_or_first_available_variant.id
                     -%}
-                    {% # theme-check-enable %}
-                    <span class="visually-hidden" id="quantity-label-{{ section.id }}">
-                      {%- if cart_qty > 0 -%}
-                        {{- 'products.product.quantity.in_cart_aria_label' | t: quantity: cart_qty -}}
-                      {%- else -%}
-                        {{- 'products.product.quantity.label' | t -}}
-                      {%- endif -%}
-                    </span>
-                    <label
-                      class="quantity__label form__label"
-                      for="Quantity-{{ section.id }}"
-                      aria-labelledby="quantity-label-{{ section.id }}"
-                    >
-                      <span aria-hidden="true">{{ 'products.product.quantity.label' | t }}</span>
-                      <span class="quantity__rules-cart{% if cart_qty == 0 %} hidden{% endif %}" aria-hidden="true">
-                        {%- render 'loading-spinner' -%}
-                        <span
-                          >(
-                          {{- 'products.product.quantity.in_cart_html' | t: quantity: cart_qty -}}
-                          )</span
-                        >
-                      </span>
-                    </label>
                     <div class="price-per-item__container">
+                      <label
+                        class="quantity__label form__label"
+                        for="Quantity-{{ section.id }}"
+                        style="font-size: 16px; font-weight: 700; margin-bottom: 0;"
+                      >
+                        {{ 'products.product.quantity.label' | t }}:
+                        <span class="quantity__rules-cart{% if cart_qty == 0 %} hidden{% endif %}">
+                          {%- render 'loading-spinner' -%}
+                          <span
+                            >(
+                            {{- 'products.product.quantity.in_cart_html' | t: quantity: cart_qty -}}
+                            )</span
+                          >
+                        </span>
+                      </label>
                       <quantity-input class="quantity">
-                        <button class="quantity__button" name="minus" type="button">
+                        <button
+                          class="quantity__button"
+                          name="minus"
+                          type="button"
+                          style="background-color: #F2F2F2;"
+                        >
                           <span class="visually-hidden">
                             {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
                           </span>
@@ -220,7 +316,12 @@
                           value="{{ product.selected_or_first_available_variant.quantity_rule.min }}"
                           form="{{ product_form_id }}"
                         >
-                        <button class="quantity__button" name="plus" type="button">
+                        <button
+                          class="quantity__button"
+                          name="plus"
+                          type="button"
+                          style="background-color: #F2F2F2;"
+                        >
                           <span class="visually-hidden">
                             {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
                           </span>
@@ -343,6 +444,7 @@
                         </span>
                       {%- endif -%}
                     </div>
+
                     {%- if product.quantity_price_breaks_configured? -%}
                       <volume-pricing class="parent-display" id="Volume-{{ section.id }}">
                         {%- if product.selected_or_first_available_variant.quantity_price_breaks.size > 0 -%}
@@ -362,8 +464,8 @@
                               <li class="{%- if forloop.index >= 3 -%}show-more-item hidden{%- endif -%}">
                                 <span>
                                   {{- price_break.minimum_quantity -}}
-                                  <span aria-hidden="true">+</span></span
-                                >
+                                  <span aria-hidden="true">+</span>
+                                </span>
                                 {%- assign price = price_break.price | money_with_currency -%}
                                 <span data-text="{{ 'products.product.volume_pricing.price_at_each_html' | t: price: price_break_price }}">
                                   {{ 'sections.quick_order_list.each' | t: money: price -}}
@@ -378,8 +480,9 @@
                                 id="Show-More-{{ section.id }}"
                                 type="button"
                               >
-                                <span class="label-show-more label-text"
-                                  ><span aria-hidden="true">+ </span>{{ 'products.facets.show_more' | t }}
+                                <span class="label-show-more label-text">
+                                  <span aria-hidden="true">+ </span>
+                                  {{ 'products.facets.show_more' | t -}}
                                 </span>
                               </button>
                             </show-more-button>
@@ -387,6 +490,13 @@
                         {%- endif -%}
                       </volume-pricing>
                     {%- endif -%}
+                {%- when 'buy_buttons' -%}
+                  {%- render 'buy-buttons',
+                    block: block,
+                    product: product,
+                    product_form_id: product_form_id,
+                    section_id: section.id
+                  -%}
                   </div>
                 {%- when 'share' -%}
                   {% liquid
@@ -399,68 +509,13 @@
                     block: block,
                     product_form_id: product_form_id
                   %}
-                {%- when 'buy_buttons' -%}
-                  {%- render 'buy-buttons',
-                    block: block,
-                    product: product,
-                    product_form_id: product_form_id,
-                    section_id: section.id
-                  -%}
+
                 {%- when 'custom_liquid' -%}
-                  {{ block.settings.custom_liquid }}
-                {%- when 'rating' -%}
-                  {%- if product.metafields.reviews.rating.value != blank -%}
-                    <div class="rating-wrapper">
-                      {% liquid
-                        assign rating_decimal = 0
-                        assign decimal = product.metafields.reviews.rating.value.rating | modulo: 1
-                        if decimal >= 0.3 and decimal <= 0.7
-                          assign rating_decimal = 0.5
-                        elsif decimal > 0.7
-                          assign rating_decimal = 1
-                        endif
-                      %}
-                      <div
-                        class="rating"
-                        role="img"
-                        aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: product.metafields.reviews.rating.value, rating_max: product.metafields.reviews.rating.value.scale_max }}"
-                      >
-                        <span
-                          aria-hidden="true"
-                          class="rating-star"
-                          style="--rating: {{ product.metafields.reviews.rating.value.rating | floor }}; --rating-max: {{ product.metafields.reviews.rating.value.scale_max }}; --rating-decimal: {{ rating_decimal }};"
-                        ></span>
-                      </div>
-                      <p class="rating-text caption">
-                        <span aria-hidden="true">
-                          {{- product.metafields.reviews.rating.value }} /
-                          {{ product.metafields.reviews.rating.value.scale_max -}}
-                        </span>
-                      </p>
-                      <p class="rating-count caption">
-                        <span aria-hidden="true">({{ product.metafields.reviews.rating_count }})</span>
-                        <span class="visually-hidden">
-                          {{- product.metafields.reviews.rating_count }}
-                          {{ 'accessibility.total_reviews' | t -}}
-                        </span>
-                      </p>
-                    </div>
-                  {%- endif -%}
                 {%- when 'icon-with-text' -%}
                   {% render 'icon-with-text', block: block %}
+                  </div>
               {%- endcase -%}
             {%- endfor -%}
-            <a
-              {% if product == blank %}
-                role="link" aria-disabled="true"
-              {% else %}
-                href="{{ product.url }}"
-              {% endif %}
-              class="link product__view-details animate-arrow"
-            >
-              {{ 'products.product.view_full_details' | t }}
-              {{- 'icon-arrow.svg' | inline_asset_content -}}
-            </a>
           </section>
         </div>
       </div>
@@ -470,7 +525,11 @@
 
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
   {%- if section.settings.image_zoom == 'hover' -%}
-    <script id="EnableZoomOnHover-featured" src="{{ 'magnify.js' | asset_url }}" defer="defer"></script>
+    <script
+      id="EnableZoomOnHover-featured"
+      src="{{ 'magnify.js' | asset_url }}"
+      defer="defer"
+    ></script>
   {%- endif %}
   {%- if request.design_mode -%}
     <script src="{{ 'theme-editor.js' | asset_url }}" defer="defer"></script>
@@ -681,6 +740,11 @@
           "info": "t:sections.main-product.blocks.buy_buttons.settings.show_gift_card_recipient.info"
         }
       ]
+    },
+    {
+      "type": "description",
+      "name": "t:sections.main-product.blocks.description.name",
+      "limit": 1
     },
     {
       "type": "share",
